@@ -222,13 +222,18 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap"
     rel="stylesheet" media="print" onload="this.media='all'" />
-  <!-- Cotizador de Alianzas: tipografía y set de iconos propios de esa página -->
+  <!-- Cotizador de Alianzas: tipografía y set de iconos propios de esa página.
+       Se cargan como <link rel="stylesheet"> normal (sin el truco de
+       media="print" + onload de arriba): ese truco usa un manejador de
+       evento inline, que la Content-Security-Policy del sitio bloquea
+       (script-src sin 'unsafe-inline'), así que nunca llega a aplicar la
+       hoja de estilos real. -->
   <link
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet" media="print" onload="this.media='all'" />
+    rel="stylesheet" />
   <link
     href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0&display=block"
-    rel="stylesheet" media="print" onload="this.media='all'" />
+    rel="stylesheet" />
   <noscript>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet" />
   </noscript>
