@@ -33,6 +33,7 @@ const Blog                = React.lazy(() => import('./pages/Blog').then(m => ({
 const BlogPost            = React.lazy(() => import('./pages/BlogPost').then(m => ({ default: m.BlogPost })));
 const AprobarTestimonio   = React.lazy(() => import('./pages/AprobarTestimonio').then(m => ({ default: m.AprobarTestimonio })));
 const AdminPanel          = React.lazy(() => import('./pages/AdminPanel').then(m => ({ default: m.AdminPanel })));
+const CotizadorAlianzas   = React.lazy(() => import('./pages/CotizadorAlianzas').then(m => ({ default: m.CotizadorAlianzas })));
 // BORRADOR (portal de clientes): ruta /mi-cuenta desactivada hasta que esté listo el proceso de crear cuentas.
 // const MiCuenta            = React.lazy(() => import('./pages/MiCuenta').then(m => ({ default: m.MiCuenta })));
 
@@ -143,6 +144,7 @@ function App() {
           <Route path="/documentacion" element={<DocumentacionDirecta />} />
           <Route path="/aprobar-testimonio" element={<AprobarTestimonio />} />
           <Route path="/admin" element={<AdminPanel />} />
+          <Route path="/cotizador-alianzas" element={<CotizadorAlianzas />} />
           {/* <Route path="/mi-cuenta" element={<MiCuenta />} /> */}
           {/* <Route path="/terminos-y-condiciones" element={<TerminosCondiciones />} /> */}
           <Route path="/quiero-ser-aliado" element={<QuieroSerAliado />} />

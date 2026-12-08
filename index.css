@@ -1,5 +1,7 @@
 @import "tailwindcss";
 @plugin "@tailwindcss/typography";
+/* Variante "dark" activada por una clase .dark en un ancestro — solo se usa dentro del Portal de Alianzas */
+@variant dark (&:where(.dark, .dark *));
 
 @theme {
   --color-charcoal: #1A1A1A;
@@ -7,9 +9,105 @@
   --color-pure: #FFFFFF;
   --color-concrete: #F9FAFB;
   --color-firma-green: #006d4e;
+  --color-firma-green-deep: #00553d;
+
+  /* Sistema "Prestige Editorial Banking" (rediseño 2026, sitio público) */
+  --color-linen: #faf8f5;
+  --color-parchment: #f5f3ef;
+  --color-bone: #e5e1da;
+  --color-cantera: #c5a880;
+  --color-cantera-deep: #8c6d37;
+
+  /* Escala usada en el Portal de Alianzas (tomada del prototipo de Google AI Studio) */
+  --color-primary-50: #f0fdf4;
+  --color-primary-100: #dcfce7;
+  --color-primary-200: #bbf7d0;
+  --color-primary-300: #86efac;
+  --color-primary-400: #4ade80;
+  --color-primary-500: #22c55e;
+  --color-primary-600: #16a34a;
+  --color-primary-700: #15803d;
+  --color-primary-800: #166534;
+  --color-primary-900: #14532d;
+
+  /* Modo oscuro del Portal de Alianzas */
+  --color-dark-bg: #0b1210;
+  --color-dark-panel: #121b18;
+  --color-dark-border: #24322d;
+
+  /* Rediseño 2026 (Stitch) — sitio público, reemplaza "Prestige Editorial Banking" */
+  --color-canvas: #F4F6F9;
+  --color-ink: #090D16;
+  --color-muted: #526077;
+  --color-line: #E2E8F0;
+  --color-brand: #006E48;
+  --color-brand-hover: #047857;
+  --color-brand-soft: #E6F7F0;
+  --color-cobalt: #2563EB;
 
   --font-sans: "Inter", sans-serif;
   --font-serif: "Playfair Display", serif;
+  --font-heading: "Urbanist", sans-serif;
+  --font-mono-brand: "IBM Plex Mono", monospace;
+  --font-jakarta: "Plus Jakarta Sans", sans-serif;
+}
+
+.font-heading {
+  font-family: var(--font-heading);
+}
+
+.font-mono-brand {
+  font-family: var(--font-mono-brand);
+}
+
+.font-jakarta {
+  font-family: var(--font-jakarta);
+}
+
+/* Rediseño 2026 (Stitch) — carrusel infinito de logos/instituciones en la Home */
+@keyframes marqueeScroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 24s linear infinite;
+}
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+/* Rediseño 2026 (Stitch): iconos Material Symbols, idénticos al diseño original
+   (no lucide-react) — uso: <span className="material-symbols-outlined">bolt</span> */
+.material-symbols-outlined {
+  font-family: 'Material Symbols Outlined';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: normal;
+  text-transform: none;
+  display: inline-block;
+  white-space: nowrap;
+  word-wrap: normal;
+  direction: ltr;
+  -webkit-font-feature-settings: 'liga';
+  -webkit-font-smoothing: antialiased;
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* El rediseño 2026 (Stitch) usa Plus Jakarta Sans también en encabezados, a
+   diferencia del resto del sitio que sigue usando Playfair Display serif para
+   h1-h6 (regla de arriba). Dentro de un contenedor .font-jakarta, los
+   encabezados heredan la tipografía del contenedor en vez de forzar serif. */
+.font-jakarta h1,
+.font-jakarta h2,
+.font-jakarta h3,
+.font-jakarta h4,
+.font-jakarta h5,
+.font-jakarta h6 {
+  font-family: inherit;
 }
 
 body {
@@ -33,4 +131,26 @@ a,
 input[type="submit"]:not(:disabled),
 input[type="button"]:not(:disabled) {
   cursor: pointer;
+}
+
+.alianzas-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-primary-300) transparent;
+}
+.alianzas-scroll::-webkit-scrollbar {
+  height: 6px;
+  width: 6px;
+}
+.alianzas-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.alianzas-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-primary-300);
+  border-radius: 9999px;
+}
+.dark .alianzas-scroll {
+  scrollbar-color: var(--color-dark-border) transparent;
+}
+.dark .alianzas-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--color-dark-border);
 }
