@@ -24,7 +24,7 @@
   # Solo las rutas reales de la app van a React. Cualquier otra dirección devuelve un 404 de verdad
   # (antes devolvía 200 con la portada, lo que Google toma como contenido duplicado / "soft 404").
   # Si agregas una ruta nueva en App.tsx, agrégala también aquí.
-  RewriteRule ^(perfil|credito-automotriz|calculadora|aprobado|espera|aviso-de-privacidad|documentos-recibidos|gracias|documentacion|aprobar-testimonio|admin|quiero-ser-aliado|blog(/.*)?)/?$ /index.html [L]
+  RewriteRule ^(perfil|credito-automotriz|calculadora|aprobado|espera|aviso-de-privacidad|documentos-recibidos|gracias|documentacion|aprobar-testimonio|admin|quiero-ser-aliado|cotizador-alianzas|blog(/.*)?)/?$ /index.html [L]
 </IfModule>
 
 # Página que ve el visitante en una dirección inexistente (React muestra su pantalla de "no encontrada"; el estado HTTP sigue siendo 404)
