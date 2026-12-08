@@ -150,7 +150,20 @@ function parrafo(doc: jsPDF, texto: string, x: number, y: number, ancho: number,
   return y + lineas.length * interlineado + 3.5;
 }
 
-export async function generarPdfCotizacionAlianza(input: CotizacionAlianzaInput): Promise<void> {
+export interface ResultadoPdfCotizacionAlianza {
+  nombreArchivo: string;
+  archivoBase64: string;
+}
+
+// Convierte los bytes del PDF a base64 para poder enviarlos como adjunto por correo
+// (el archivo ya se descargó local vía doc.save(); esto es la misma data, solo recodificada).
+function bytesABase64(bytes: Uint8Array): string {
+  let binario = '';
+  for (let i = 0; i < bytes.length; i++) binario += String.fromCharCode(bytes[i]);
+  return btoa(binario);
+}
+
+export async function generarPdfCotizacionAlianza(input: CotizacionAlianzaInput): Promise<ResultadoPdfCotizacionAlianza> {
   const doc = new jsPDF({ unit: 'mm', format: 'a4' });
   const W = doc.internal.pageSize.getWidth();
   const anchoTexto = W - 2 * M;
@@ -364,4 +377,9 @@ export async function generarPdfCotizacionAlianza(input: CotizacionAlianzaInput)
   const tipoLabel = input.tipo === 'simple' ? 'Crédito Simple' : 'Arrendamiento';
   const nombreArchivo = sanitizarArchivo(`Cotización ${tipoLabel}_${unidadTexto}_${nombreCliente}`);
   doc.save(`${nombreArchivo}.pdf`);
+
+  return {
+    nombreArchivo: `${nombreArchivo}.pdf`,
+    archivoBase64: bytesABase64(new Uint8Array(doc.output('arraybuffer'))),
+  };
 }

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '../components/home/Icon';
 import { FirmaLogo } from '../components/home/FirmaLogo';
 import { useSEO } from '../hooks/useSEO';
+import { supabase } from '../lib/supabase';
 import { EMAIL_REGEX, soloDigitos10 } from '../lib/validation';
 import { fmt } from '../utils/cotizador/calculos';
 import { cotizarCreditoSimpleAlianza, cotizarArrendamientoAlianza, TASA_CREDITO_SIMPLE_ALIANZAS } from '../utils/cotizadorAlianzas/calculos';
@@ -141,6 +142,7 @@ export const CotizadorAlianzas: React.FC = () => {
   );
 
   const [generando, setGenerando] = useState(false);
+  const [correoEnviado, setCorreoEnviado] = useState(false);
 
   async function generarCotizacion() {
     const e: Record<string, string> = {};
@@ -168,8 +170,9 @@ export const CotizadorAlianzas: React.FC = () => {
     if (Object.keys(e).length > 0) return;
 
     setGenerando(true);
+    setCorreoEnviado(false);
     try {
-      await generarPdfCotizacionAlianza({
+      const { nombreArchivo, archivoBase64 } = await generarPdfCotizacionAlianza({
         tipo,
         valorUnidad,
         asesor: { nombre: asesorNombre.trim(), correo: asesorCorreo.trim(), telefono: asesorTelefono },
@@ -180,6 +183,27 @@ export const CotizadorAlianzas: React.FC = () => {
         enganche: tipo === 'simple' && chkEnganche && enganchePctValido ? { monto: engancheMonto } : undefined,
       });
       setReady(true);
+
+      // Correo al cliente con la cotización adjunta — mejor esfuerzo: si falla, la
+      // descarga local ya ocurrió y no se bloquea al asesor por un error de correo.
+      try {
+        const { data } = await supabase.rpc('enviar_cotizacion_alianza_email', {
+          p_nombre_cliente: cliName.trim(),
+          p_correo_cliente: cliEmail.trim(),
+          p_tipo: tipo,
+          p_modelo: unitModel.trim(),
+          p_anio: unitYear.trim(),
+          p_valor_unidad: valorUnidad,
+          p_pago_mensual: pagoMensual,
+          p_plazo: plazoResumen,
+          p_asesor_nombre: asesorNombre.trim(),
+          p_pdf_base64: archivoBase64,
+          p_pdf_filename: nombreArchivo,
+        });
+        setCorreoEnviado(!!(data as { sent?: boolean } | null)?.sent);
+      } catch (err) {
+        console.warn('No se pudo enviar el correo de la cotización al cliente:', err);
+      }
     } finally {
       setGenerando(false);
     }
@@ -245,7 +269,7 @@ export const CotizadorAlianzas: React.FC = () => {
                   {errors.asesorCorreo && <p className="text-[11px] text-red-600 font-medium mt-1">{errors.asesorCorreo}</p>}
                 </div>
                 <div className="sm:col-span-1">
-                  <label className="block text-xs font-semibold text-ink mb-1">Teléfono</label>
+                  <label className="block text-xs font-semibold text-ink mb-1">Teléfono (10 dígitos)</label>
                   <input
                     type="tel" inputMode="numeric" maxLength={10} value={asesorTelefono}
                     onChange={e => setAsesorTelefono(soloDigitos10(e.target.value))} placeholder="2221018592"
@@ -425,7 +449,10 @@ export const CotizadorAlianzas: React.FC = () => {
             {ready && Object.keys(errors).length === 0 && (
               <div className="text-xs font-semibold text-brand bg-brand-soft border border-brand/30 rounded-xl px-3.5 py-2.5 flex items-center gap-2">
                 <Icon name="check_circle" className="!text-[18px]" />
-                <span>Cotización generada con los datos del cliente y la unidad.</span>
+                <span>
+                  Cotización generada con los datos del cliente y la unidad.
+                  {correoEnviado && ' Se envió por correo electrónico al cliente.'}
+                </span>
               </div>
             )}
 
