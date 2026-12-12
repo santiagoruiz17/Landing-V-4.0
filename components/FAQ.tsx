@@ -9,7 +9,7 @@ const faqs = [
   },
   {
     question: "¿Qué tipo de empresas atienden?",
-    answer: "Nos especializamos en Personas Morales y Personas Físicas con Actividad Empresarial que tengan al menos 1 año de operación formal comprobable y facturación activa. Atendemos diversos sectores: industrial, comercial, servicios, construcción y transporte."
+    answer: "Nos especializamos en Personas Morales y Personas Físicas con Actividad Empresarial que tengan al menos 6 meses de operación formal comprobable y facturación activa. Atendemos diversos sectores: industrial, comercial, servicios, construcción y transporte."
   },
   {
     question: "¿Trabajan con empresas que tienen reportes negativos en Buró?",

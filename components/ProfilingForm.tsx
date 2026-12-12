@@ -113,7 +113,7 @@ function clearSavedProgress(): void {
 
 // ─── Helpers ──────────────────────────────────────────────────────────────────
 function isDescarte(data: FormData): boolean {
-  if (data.ingresos === 'Menor a 150 mil pesos') return true;
+  if (data.ingresos === 'Menor a 250 mil pesos') return true;
   if (data.antiguedad === 'Menor a 6 meses') return true;
   if (data.constitucion === 'Persona Física con Actividad Empresarial' && data.buroPF === 'Malo') return true;
   if (data.constitucion === 'Persona Moral') {
@@ -731,10 +731,9 @@ export const ProfilingForm: React.FC = () => {
           <div className="space-y-3">
             <p className="text-sm text-gray-500 mb-4">Selecciona el rango de ingresos mensuales de tu empresa.</p>
             {[
-              { value: 'Menor a 150 mil pesos', d: true },
-              { value: 'Entre 150 mil y 300 mil pesos', d: false },
-              { value: 'Entre 300 mil y 500 mil pesos', d: false },
-              { value: 'Más de 500 mil pesos', d: false },
+              { value: 'Menor a 250 mil pesos', d: true },
+              { value: 'Entre 250 mil y 700 mil pesos', d: false },
+              { value: 'Más de 700 mil pesos', d: false },
             ].map(op => (
               <RadioOption key={op.value} value={op.value} selected={data.ingresos === op.value}
                 onChange={v => { set('ingresos', v); setErrors({}); }} isDescarte={op.d}>
