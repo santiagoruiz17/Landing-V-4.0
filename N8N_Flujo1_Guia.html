@@ -500,7 +500,7 @@
         <p style="font-size:12px;color:#374151;margin-bottom:6px;"><strong>Value (Expression):</strong></p>
         <pre><span class="comment">// Pega esta expresión en el campo Value:</span>
 <span class="expr">{{
-  $json.ingresos === 'Menor a 150 mil pesos'
+  $json.ingresos === 'Menos de $150 mil'
     ? 'Ingresos insuficientes (< 150k MXN/mes)'
     : $json.antiguedad === 'Menor a 6 meses'
     ? 'Antigüedad insuficiente (< 6 meses)'
@@ -761,7 +761,7 @@ const N8N_WEBHOOK_URL_PROD = <span class="string">'https://santiagor17.app.n8n.c
       </li>
       <li><span class="check">④</span>Prueba llenando el formulario en local (<code>npm run dev</code>) hasta el paso 0 → verifica en N8N que llega el evento <strong>lead_capturado</strong>.</li>
       <li><span class="check">⑤</span>Completa el formulario hasta el final con datos que califiquen → verifica evento <strong>lead_calificado</strong> + mensaje WhatsApp + registro en Supabase.</li>
-      <li><span class="check">⑥</span>Prueba con datos que no califiquen (ej: ingresos "Menor a 150 mil pesos") → verifica evento <strong>lead_descartado</strong>.</li>
+      <li><span class="check">⑥</span>Prueba con datos que no califiquen (ej: ingresos "Menos de $150 mil") → verifica evento <strong>lead_descartado</strong>.</li>
       <li><span class="check">⑦</span>Cuando todo funcione: <code>npm run build</code> → subir carpeta <code>dist/</code> a Hostinger <code>public_html/</code></li>
     </ul>
 
