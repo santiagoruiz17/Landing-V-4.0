@@ -9,7 +9,7 @@ export interface ProfilingFormData {
   // Step 2
   personType: 'Física con Actividad Empresarial' | 'Moral' | '';
   satAntiquity: 'Menos de 6 meses' | 'Más de 6 meses' | '';
-  monthlyBilling: '<250k' | '250k - 700k' | '+700k' | '';
+  monthlyBilling: '<150k' | '150k - 250k' | '250k - 700k' | '+700k' | '';
   creditScore: 'Excelente' | 'Bueno' | 'Regular' | 'Malo' | 'No tengo experiencia' | '';
   // Step 3
   activeProcess: 'Sí' | 'No' | '';
